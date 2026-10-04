@@ -188,7 +188,7 @@ if a.optimal is not None and not a.johnson_matches_optimum:
 elif vehicle == "logistik" and (a.gap_spt < 0 or a.gap_random < 0):
     worse_than = "naives SPT" if a.gap_spt < 0 else "eine zufällige Reihenfolge"
     worst_gap = min(a.gap_spt, a.gap_random)
-    st.warning(f"⚠️ Auf diesem Werkstatt-Vehikel schneidet Johnson hier sogar SCHLECHTER ab als {worse_than}: {abs(worst_gap):.1f} % mehr. Kein Fehler - Johnsons Beweis setzt keine sequenzabhängigen Rüstzeiten voraus, für diese Instanz zufällig ungünstig; genau die Grenze aus 🚧 unten.")
+    st.warning(f"⚠️ Auf diesem Werkstatt-Vehikel schneidet Johnson hier sogar SCHLECHTER ab als {worse_than}: deren Cmax liegt {abs(worst_gap):.1f} % unter dem von Johnson. Kein Fehler - Johnsons Beweis setzt keine sequenzabhängigen Rüstzeiten voraus, für diese Instanz zufällig ungünstig; genau die Grenze aus 🚧 unten.")
 else:
     tail = " (auch mit Rüstzeiten - bei dieser Instanz trifft Johnson trotzdem das Optimum, das ist nicht garantiert)" if vehicle == "logistik" and a.optimal is not None else ""
     proof = "bei dieser Zielfunktion beweisbar die beste überhaupt" if vehicle == "neutral" else "auf diesem Vehikel nicht mehr bewiesen optimal, aber hier weiterhin besser als beide Vergleichsregeln"
