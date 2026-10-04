@@ -192,7 +192,7 @@ elif vehicle == "logistik" and (a.gap_spt < 0 or a.gap_random < 0):
 else:
     tail = " (auch mit Rüstzeiten - bei dieser Instanz trifft Johnson trotzdem das Optimum, das ist nicht garantiert)" if vehicle == "logistik" and a.optimal is not None else ""
     proof = "bei dieser Zielfunktion beweisbar die beste überhaupt" if vehicle == "neutral" else "auf diesem Vehikel nicht mehr bewiesen optimal, aber hier weiterhin besser als beide Vergleichsregeln"
-    st.success(f"✅ Johnson ist {a.gap_spt:.1f} % besser als naives SPT und {a.gap_random:.1f} % besser als eine zufällige Reihenfolge - {proof}{tail}.")
+    st.success(f"✅ Naives SPT ist {a.gap_spt:.1f} % länger als Johnson, eine zufällige Reihenfolge {a.gap_random:.1f} % (jeweils Cmax, bezogen auf Johnson) - {proof}{tail}.")
 
 st.markdown("---")
 

@@ -25,8 +25,9 @@ Job Shop (Konvergenzpunkt: Reihenfolge UND Maschinenwahl)                       
 ```
 
 Ergebnis in Kürze: **Johnson trifft auf jeder getesteten Instanz (n = 2 bis 9) exakt das Minimum der
-Vollaufzählung.** Bei 20 Aufträgen liegt Johnson im Mittel **7,5 %** unter naivem SPT (sortiert nur nach der
-Gesamtzeit $p_1+p_2$) und **8,9 %** unter einer zufälligen Reihenfolge - ein deutlich KLEINERER relativer
+Vollaufzählung.** Bei 20 Aufträgen ist $C_{\max}$ von naivem SPT (sortiert nur nach der
+Gesamtzeit $p_1+p_2$) im Mittel **7,5 %** länger als bei Johnson und das einer zufälligen Reihenfolge **8,9 %** länger (jeweils bezogen
+auf Johnson; Johnson liegt entsprechend rund 7 % bzw. 8 % darunter) - ein deutlich KLEINERER relativer
 Vorsprung als in Stück 1-5, weil $C_{\max}$ (anders als eine Summe wie $\sum C_j$ oder $\sum w_jT_j$) nur vom
 letzten kritischen Pfad abhängt, nicht von jeder einzelnen Position. **Der ehrliche Bruch:** sobald Rüstzeiten
 zwischen Auftragsfamilien dazukommen (Vehikel Werkstatt/Logistik, Rüstzeit auf BEIDEN Maschinen), setzt der
@@ -35,7 +36,7 @@ und Johnson kann dort im Einzelfall sogar schlechter abschneiden als naives SPT 
 
 | Frage | Ergebnis (Mittel über 5 feste Instanzen, Seeds 100000–100004, mit je 3 Ketten-Seeds) |
 |---|---|
-| Standardfall (20 Aufträge) | ✅ Johnson liegt **7,5 %** unter naivem SPT und **8,9 %** unter einer zufälligen Reihenfolge |
+| Standardfall (20 Aufträge) | ✅ $C_{\max}$ von naivem SPT ist **7,5 %** und das einer zufälligen Reihenfolge **8,9 %** länger als bei Johnson (bezogen auf Johnson) |
 | **Beweis gegen Vollaufzählung** | ✅ **100 %** Trefferquote bei n = 2 bis 9 |
 | **Rechenzeit** | ➖ Vollaufzählung bei n = 9 bereits über 1000 ms, Johnson im Mikrosekundenbereich |
 | **Vehikel Werkstatt/Logistik** | ❌ Rüstzeit 0/5/15/30/60 Minuten: **0/2,3/7,1/13,9/27,4 %** über dem echten Optimum |
@@ -84,7 +85,7 @@ Johnson selbst ist deterministisch).
 
 - **Vorab-Erwartung: "der relative Vorsprung sieht aus wie in Stück 1-5"** – **widerlegt**: bei $C_{\max}$ hängt
   die Zielgröße nur vom kritischen Pfad ab, nicht von jeder Position wie bei $\sum C_j$/$\sum w_jT_j$ - der
-  Standardfall-Vorsprung liegt bei nur 7,5-8,9 %, deutlich kleiner als in den Vorgängerstücken (49-1222 %).
+  Standardfall-Vorsprung (Abstand bezogen auf Johnson) liegt bei nur 7,5-8,9 %, deutlich kleiner als in den Vorgängerstücken (49-1222 %).
   Kein Fehler, sondern eine ehrliche Eigenschaft der Zielfunktion selbst.
 - **Vorab-Vermutung: "Johnson bleibt zumindest besser als naives SPT, auch mit Rüstzeiten"** – **widerlegt im
   Einzelfall**: bei bestimmten Werkstatt-Instanzen (Seed 0, n=10, Rüstzeit 15) schneidet Johnson schlechter ab
