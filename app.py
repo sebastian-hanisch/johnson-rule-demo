@@ -250,7 +250,7 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Rüstzeiten sind nicht sequenzabhängig** | Sobald ein Familienwechsel zusätzlich Zeit kostet (Vehikel „Werkstatt/Logistik“), ist Johnson nicht mehr beweisbar optimal - der Abstand zum echten Optimum wächst mit der Rüstzeit (siehe Experiment oben). Johnsons eigener Beweis (1954) deckt nur auftragseigene, feste Rüstzeiten ab. | Kein direkter Nachfolger in dieser Linie |
-| **Es gibt nur zwei Maschinen** | Mit mehr als zwei Maschinen in Reihe gibt es (außer in Sonderfällen) keine einfache Regel mehr - Johnsons Beweis nutzt eine Struktur, die bei drei oder mehr Stufen nicht mehr trägt. | **LPT (parallele statt serielle Maschinen), Job Shop** (Folgestücke) |
+| **Es gibt nur zwei Maschinen** | Mit mehr als zwei Maschinen in Reihe gibt es (außer in Sonderfällen) keine einfache Regel mehr - Johnsons Beweis nutzt eine Struktur, die bei drei oder mehr Stufen nicht mehr gilt. | **LPT (parallele statt serielle Maschinen), Job Shop** (Folgestücke) |
 | **Jeder Auftrag hat dieselbe Reihenfolge der Maschinen** | Ein Job Shop erlaubt jedem Auftrag eine eigene Maschinenreihenfolge - eine ganz andere, meist NP-schwere Struktur. | **Job Shop** (Folgestück) |
 """
 )
