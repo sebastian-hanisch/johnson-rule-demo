@@ -4,10 +4,11 @@ des letzten Auftrags auf Maschine 2) zu minimieren. Johnson (1954) ist dafür be
 p1ⱼ ≤ p2ⱼ aufsteigend nach p1ⱼ, danach Aufträge mit p1ⱼ > p2ⱼ absteigend nach p2ⱼ.
 
 Anders als Stück 1-5 dieser Linie ist das die erste Erweiterung auf ZWEI Maschinen - eine neue Dimension
-(Reihenfolge UND welche Maschine zuerst), nicht nur ein neues Ziel oder eine neue Nebenbedingung. Johnsons
-eigener Beweis (1954, "Optimal two- and three-stage production schedules WITH SETUP TIMES INCLUDED") deckt
-bereits feste, auftragsEIGENE Rüstzeiten ab (die man einfach zu pⱼ addiert) - was den Beweis bricht, sind
-SEQUENZABHÄNGIGE Rüstzeiten (Familienwechsel, wie in jedem Vehikel B dieser Linie), die Johnson NICHT behandelt.
+(Reihenfolge UND welche Maschine zuerst), nicht nur ein neues Ziel oder eine neue Nebenbedingung. Feste,
+auftragsEIGENE Rüstzeiten lassen sich zu pⱼ addieren, wenn auf jeder Maschine erst gerüstet werden kann, sobald der
+Auftrag dort anliegt (Johnsons Arbeit von 1954 heißt "Optimal two- and three-stage production schedules with setup
+times included"; das Original haben wir nicht gelesen). SEQUENZABHÄNGIGE Rüstzeiten (Familienwechsel, wie in jedem
+Vehikel B dieser Linie) lassen sich so nicht einrechnen.
 
 Hier zusätzlich: Brute-Force-Vollaufzählung als unabhängige Gegenprobe (nur für kleine n praktikabel, wie
 Stück 1-4 - F2||Cmax ist selbst polynomial lösbar, CP-SAT ist hier NICHT nötig), sowie die Rüstzeit-Variante

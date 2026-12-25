@@ -69,6 +69,16 @@ def test_negative_gap_is_shown_honestly_not_as_a_broken_sign():
     assert not any("beweisbar die beste überhaupt" in s.value for s in at.success)
 
 
+def test_success_message_does_not_claim_better_than_both_rules_when_one_of_them_is_just_as_good():
+    """Werkstatt-Vehikel, n=2, Zufalls-Seed 1, Rüstzeit 15: naives SPT liegt genau bei 0 % Abstand. Die Meldung darf dann nicht "besser als beide Vergleichsregeln" behaupten."""
+    at = _run(n_slider=2, seed_input=1, vehicle_radio="logistik", setup_time_slider=15, n_families_slider=3)
+    _ok(at)
+    assert _metric(at, "naives SPT") == "+0.0 %"
+    texts = [s.value for s in at.success]
+    assert texts and not any("besser als beide" in t for t in texts), texts
+    assert any("von keiner der beiden Vergleichsregeln unterboten" in t for t in texts), texts
+
+
 @pytest.mark.parametrize("name", list(C.PRESETS))
 def test_every_preset_button_runs(name):
     at = _run()

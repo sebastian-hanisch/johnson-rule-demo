@@ -76,6 +76,12 @@ def test_setup_gap_numbers(setup_time, gap, tol):
     near(row["gap_mean"], gap, tol)
 
 
+@pytest.mark.parametrize("setup_time,gap", [(0, 0.0), (5, 2.9), (15, 9.0), (30, 18.1), (60, 33.8)])
+def test_setup_gap_numbers_for_nine_jobs_in_three_families(setup_time, gap):
+    """README: die App rechnet in der Voreinstellung mit 9 Aufträgen (min(Aufträge, 9))."""
+    near(ev.setup_gap(n=9, n_families=3, setup_time=setup_time)["gap_mean"], gap, 0.1)
+
+
 def test_setup_gap_grows_monotonically_with_the_setup_time():
     values = [ev.setup_gap(setup_time=s)["gap_mean"] for s in (0, 15, 30, 60)]
     assert values == sorted(values)

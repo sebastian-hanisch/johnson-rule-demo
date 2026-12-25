@@ -30,16 +30,16 @@ Gesamtzeit $p_1+p_2$) im Mittel **7,5 %** länger als bei Johnson und das einer 
 auf Johnson; Johnson liegt entsprechend rund 7 % bzw. 8 % darunter) - ein deutlich KLEINERER relativer
 Vorsprung als in Stück 1-5, weil $C_{\max}$ (anders als eine Summe wie $\sum C_j$ oder $\sum w_jT_j$) nur vom
 letzten kritischen Pfad abhängt, nicht von jeder einzelnen Position. **Der ehrliche Bruch:** sobald Rüstzeiten
-zwischen Auftragsfamilien dazukommen (Vehikel Werkstatt/Logistik, Rüstzeit auf BEIDEN Maschinen), setzt der
-Beweis nicht mehr - der Abstand wächst von **0 %** bei 0 Minuten auf **27,4 %** bei 60 Minuten je Familienwechsel,
-und Johnson kann dort im Einzelfall sogar schlechter abschneiden als naives SPT (gemessen, siehe App).
+zwischen Auftragsfamilien dazukommen (Vehikel Werkstatt/Logistik, Rüstzeit auf BEIDEN Maschinen), gilt der
+Beweis nicht mehr - der mittlere Abstand zur besten Reihenfolge wächst bei 8 Aufträgen in 3 Familien von **0 %** bei 0 Minuten auf **27,4 %** bei 60 Minuten je Familienwechsel
+(bei 9 Aufträgen, der Voreinstellung der App, auf **33,8 %**), und Johnson kann dort im Einzelfall sogar schlechter abschneiden als naives SPT (gemessen, siehe App).
 
 | Frage | Ergebnis (Mittel über 5 feste Instanzen, Seeds 100000–100004, mit je 3 Ketten-Seeds) |
 |---|---|
 | Standardfall (20 Aufträge) | ✅ $C_{\max}$ von naivem SPT ist **7,5 %** und das einer zufälligen Reihenfolge **8,9 %** länger als bei Johnson (bezogen auf Johnson) |
 | **Beweis gegen Vollaufzählung** | ✅ **100 %** Trefferquote bei n = 2 bis 9 |
 | **Rechenzeit** | ➖ Vollaufzählung bei n = 9 bereits über 1000 ms, Johnson im Mikrosekundenbereich |
-| **Vehikel Werkstatt/Logistik** | ❌ Rüstzeit 0/5/15/30/60 Minuten: **0/2,3/7,1/13,9/27,4 %** über dem echten Optimum |
+| **Vehikel Werkstatt/Logistik** | ❌ Rüstzeit 0/5/15/30/60 Minuten, 3 Familien: **0/2,3/7,1/13,9/27,4 %** (8 Aufträge) bzw. **0/2,9/9,0/18,1/33,8 %** (9 Aufträge) über der besten Reihenfolge, auf beiden Maschinen gleich; die App nimmt die eingestellte Auftragszahl, höchstens 9 |
 
 ## Was die Demo zeigt
 
@@ -47,8 +47,8 @@ und Johnson kann dort im Einzelfall sogar schlechter abschneiden als naives SPT 
    → **Einplanen** (Regler "eingeplante Aufträge", Gantt mit ZWEI Maschinenzeilen) → **Ergebnis** (Fertigstellung
    auf Maschine 2 über die Zeit, Johnson gegen naives SPT).
 2. **Was Johnson bringt:** Johnson, naives SPT (falsche Regel hier), zufällige Reihenfolge, Vollaufzählungs-
-   Gegenprobe (n ≤ 9); auf dem Werkstatt/Logistik-Vehikel zusätzlich Johnson mit Rüstzeiten gegen das echte
-   Optimum mit Rüstzeiten.
+   Gegenprobe (n ≤ 9); auf dem Werkstatt/Logistik-Vehikel zusätzlich Johnson mit Rüstzeiten gegen die beste
+   Reihenfolge mit Rüstzeiten.
 3. **📐 Sweep** über die Anzahl der Aufträge.
 4. **🔬 Experimente auf Abruf:** Vollaufzählung gegen Johnson über n = 2 bis 9 (Beweis-Check); Rechenzeit $n!$
    gegen $n \log n$; Rüstzeit-Härtetest auf dem Werkstatt/Logistik-Vehikel.
@@ -56,7 +56,7 @@ und Johnson kann dort im Einzelfall sogar schlechter abschneiden als naives SPT 
    Maschinen, jeder Auftrag dieselbe Maschinenreihenfolge) mit Verweisen auf die Folgestücke.
 
 Regler: Aufträge (2–60), **Vehikel** (Neutral/Werkstatt-Logistik – bei Werkstatt zusätzlich Rüstzeit und Anzahl
-Familien), Seed der Instanz (+ 🎲), Seed der Kette (+ 🎲, steuert nur die zufällige Vergleichsreihenfolge –
+Familien), Zufalls-Seed der Instanz (+ 🎲), Zufalls-Seed der Kette (+ 🎲, steuert nur die zufällige Vergleichsreihenfolge –
 Johnson selbst ist deterministisch).
 
 ## Die zwei Vehikel (gelten für die ganze Linie)
@@ -65,10 +65,10 @@ Johnson selbst ist deterministisch).
   $p_{1j}, p_{2j} \sim U(1, 100)$ - die erste Instanz dieser Linie mit zwei Maschinen statt einer.
 - **Werkstatt/Logistik** (`johnson_scenario_logistik.py`): dieselben Bearbeitungszeiten, aber jeder Auftrag
   gehört zu einer Familie; ein Familienwechsel kostet dieselbe feste Rüstzeit auf BEIDEN Maschinen (dieselbe
-  Idee wie in `spt-scheduling-demo` usw.). Johnsons eigener Beweis (1954, "... with setup times included")
-  deckt bereits feste, auftragseigene Rüstzeiten ab (einfach zu $p_j$ addierbar) - was ihn bricht, sind
-  SEQUENZABHÄNGIGE Rüstzeiten, genau das Vehikel B. Rüstzeit 0 kollabiert exakt zum neutralen Vehikel (per Test
-  belegt).
+  Idee wie in `spt-scheduling-demo` usw.). Feste, auftragseigene Rüstzeiten ließen sich zu den
+  Bearbeitungszeiten addieren, wenn auf jeder Maschine erst gerüstet werden kann, sobald der Auftrag dort anliegt;
+  SEQUENZABHÄNGIGE Rüstzeiten wie hier lassen sich so nicht einrechnen. In der Demo wird Maschine 2 schon vor
+  Ankunft des Auftrags gerüstet. Rüstzeit 0 kollabiert exakt zum neutralen Vehikel (per Test belegt).
 
 ## Modell und Verfahren
 

@@ -104,7 +104,7 @@ def build_setup_gap(rows):
     lower = [r["gap_min"] for r in rows]
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=xs + xs[::-1], y=upper + lower[::-1], fill="toself", fillcolor="rgba(245,133,24,0.15)", line=dict(width=0), showlegend=False, hoverinfo="skip"))
-    fig.add_trace(go.Scatter(x=xs, y=[r["gap_mean"] for r in rows], mode="lines+markers", line=dict(color=SETUP_COLOR, width=2.5), name="Johnson (ignoriert Rüstzeiten) über dem echten Optimum"))
+    fig.add_trace(go.Scatter(x=xs, y=[r["gap_mean"] for r in rows], mode="lines+markers", line=dict(color=SETUP_COLOR, width=2.5), name="Johnson (ignoriert Rüstzeiten) über der besten Reihenfolge"))
     fig.update_xaxes(title_text="Rüstzeit je Familienwechsel (Minuten)")
-    fig.update_yaxes(title_text="Abstand zum Optimum mit Rüstzeiten (%)")
+    fig.update_yaxes(title_text="Abstand zur besten Reihenfolge (%)")
     return _base(fig, 340)

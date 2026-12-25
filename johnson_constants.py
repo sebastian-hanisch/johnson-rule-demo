@@ -39,5 +39,5 @@ PRESET_HELP = {
     "Kleine Instanz (Brute-Force sichtbar)": f"{BRUTE_FORCE_MAX_N} Aufträge: hier läuft die Vollaufzählung aller {BRUTE_FORCE_MAX_N}! Reihenfolgen live mit - Johnson trifft auf jeder getesteten Instanz exakt das Minimum.",
     "Große Instanz (Skalierung)": f"{N_MAX} Aufträge: Johnson bleibt weiterhin beweisbar optimal und braucht nur eine Sortierung (O(n log n)).",
     "Werkstatt/Logistik-Vehikel": "Dieselben Aufträge, aber in Familien mit Rüstzeit beim Wechsel auf BEIDEN Maschinen - Johnson kennt diese Rüstzeiten nicht.",
-    "Hohe Rüstlast (Werkstatt)": f"Rüstzeit {SETUP_TIME_MAX} Minuten je Familienwechsel: Johnson liegt messbar über dem echten Optimum.",
+    "Hohe Rüstlast (Werkstatt)": f"Rüstzeit {SETUP_TIME_MAX} Minuten je Familienwechsel: Johnson liegt messbar über der besten Reihenfolge (auf beiden Maschinen gleich).",
 }

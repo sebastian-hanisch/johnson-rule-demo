@@ -1,7 +1,7 @@
 """Vehikel B "Werkstatt/Logistik": dieselben Aufträge wie Vehikel A (p1, p2), zusätzlich eine Familie je Auftrag
 und eine feste Rüstzeit beim Familienwechsel - auf BEIDEN Maschinen (dieselbe Idee wie in `spt-scheduling-demo`
-usw., dort bereits Vepsalainen & Morton 1987 zitiert). Johnsons eigener Beweis (1954) deckt nur auftragseigene,
-NICHT sequenzabhängige Rüstzeiten ab - Familienwechsel sind genau die Erweiterung, die den Beweis bricht."""
+usw.). Familienwechsel sind sequenzabhängige Rüstzeiten: sie lassen sich nicht zu den Bearbeitungszeiten
+addieren, Johnsons Beweis gilt für sie nicht."""
 
 from dataclasses import dataclass
 

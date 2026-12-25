@@ -74,8 +74,8 @@ with st.expander("So funktioniert Johnson", expanded=True):
         r"""
 1. **Zwei Mengen bilden.** Menge A: Aufträge mit $p_{1j} \le p_{2j}$. Menge B: die restlichen ($p_{1j} > p_{2j}$).
 2. **Sortieren.** Menge A aufsteigend nach $p_{1j}$, Menge B absteigend nach $p_{2j}$, dann A vor B.
-3. **Warum das optimal ist.** Ein Vertauschungsargument über beide Maschinen zugleich: Menge A drückt kurze erste Operationen früh durch, Menge B schiebt kurze zweite Operationen möglichst spät - jede andere Reihenfolge lässt sich so verbessern.
-4. **Die Grenze der Annahme.** Johnsons eigener Beweis (1954) deckt feste, auftragseigene Rüstzeiten bereits ab - was ihn bricht, sind SEQUENZABHÄNGIGE Rüstzeiten (Familienwechsel). Das Vehikel „Werkstatt/Logistik“ prüft genau das.
+3. **Warum das optimal ist.** Ein Vertauschungsargument über beide Maschinen zugleich: Menge A drückt kurze erste Operationen früh durch, Menge B schiebt kurze zweite Operationen möglichst spät - keine andere Reihenfolge ist besser (mehrere können gleich gut sein).
+4. **Die Grenze der Annahme.** Feste, auftragseigene Rüstzeiten lassen sich zu den Bearbeitungszeiten addieren, wenn auf jeder Maschine erst gerüstet werden kann, sobald der Auftrag dort anliegt. SEQUENZABHÄNGIGE Rüstzeiten (Familienwechsel) lassen sich so nicht einrechnen, der Beweis gilt dann nicht mehr. Das Vehikel „Werkstatt/Logistik“ prüft genau das.
         """
     )
 
@@ -110,10 +110,10 @@ with st.sidebar:
         setup_time = int(st.session_state.get(KEPT["setup_time_slider"], C.DEFAULT_SETUP_TIME))
         n_families = int(st.session_state.get(KEPT["n_families_slider"], C.DEFAULT_N_FAMILIES))
     seed = st.number_input("Zufalls-Seed der Instanz", *bounds("seed_input"), key="seed_input", step=1)
-    st.button("🎲 Neue Instanz generieren", width="stretch", on_click=randomize_seed, help="Würfelt einen neuen Seed für beide Bearbeitungszeiten.")
+    st.button("🎲 Neue Instanz generieren", width="stretch", on_click=randomize_seed, help="Würfelt einen neuen Zufalls-Seed für beide Bearbeitungszeiten.")
     chain_seed = st.number_input("Zufalls-Seed der Kette", *bounds("chain_seed_input"), key="chain_seed_input", step=1,
                                   help="Steuert nur die zufällige Vergleichs-Reihenfolge - Johnson selbst ist deterministisch (kein Zufall im Kern).")
-    st.button("🎲 Neue Kette würfeln", width="stretch", on_click=randomize_chain_seed, help="Würfelt einen neuen Seed für die Zufalls-Vergleichsreihenfolge.")
+    st.button("🎲 Neue Kette würfeln", width="stretch", on_click=randomize_chain_seed, help="Würfelt einen neuen Zufalls-Seed für die Zufalls-Vergleichsreihenfolge.")
 
 sync_query_params({"n_slider": int(n_jobs), "seed_input": int(seed), "chain_seed_input": int(chain_seed), "vehicle_radio": vehicle,
                     "setup_time_slider": int(setup_time), "n_families_slider": int(n_families)})
@@ -155,7 +155,7 @@ with view_slot.container():
         st.plotly_chart(build_cmax_curve(a.johnson.order, a.johnson.c2, a.naive_spt.order, a.naive_spt.c2), width="stretch", key="s3_curve")
 
 if step == 1:
-    st.caption(f"Bearbeitungszeiten zwischen {int(min(p1.min(), p2.min()))} und {int(max(p1.max(), p2.max()))} Minuten (Seed {seed}). Blaue Punkte (Menge A) kommen zuerst, aufsteigend nach p1; rote Punkte (Menge B) danach, absteigend nach p2.")
+    st.caption(f"Bearbeitungszeiten zwischen {int(min(p1.min(), p2.min()))} und {int(max(p1.max(), p2.max()))} Minuten (Zufalls-Seed {seed}). Blaue Punkte (Menge A) kommen zuerst, aufsteigend nach p1; rote Punkte (Menge B) danach, absteigend nach p2.")
 elif step == 2:
     gap_note = " Lücken sind Wartezeit auf die andere Maschine oder (Werkstatt-Vehikel) Rüstzeit bei einem Familienwechsel." if vehicle == "logistik" else " Lücken auf Maschine 2 sind Wartezeit, bis Maschine 1 fertig ist."
     st.caption(f"Jeder Balken ist eine Operation; oben Maschine 1, unten Maschine 2.{gap_note}")
@@ -184,14 +184,15 @@ if a.optimal is not None and not a.johnson_matches_optimum:
         st.error("⚠️ Johnson weicht von der Vollaufzählung ab - das wäre ein Fehler im Beweis oder in der Implementierung, bitte melden.")
     else:
         gap = 100.0 * (a.johnson.cmax - a.optimal.cmax) / max(a.optimal.cmax, 1e-9)
-        st.warning(f"⚠️ Johnson ist hier NICHT mehr optimal: {gap:.1f} % über dem echten Optimum MIT Rüstzeiten. Der Beweis oben setzt keine sequenzabhängigen Rüstzeiten voraus - siehe 🚧 unten.")
+        st.warning(f"⚠️ Johnson ist hier NICHT mehr optimal: {gap:.1f} % über der besten Reihenfolge MIT Rüstzeiten (auf beiden Maschinen gleich, Vollaufzählung). Der Beweis oben setzt keine sequenzabhängigen Rüstzeiten voraus - siehe 🚧 unten.")
 elif vehicle == "logistik" and (a.gap_spt < 0 or a.gap_random < 0):
     worse_than = "naives SPT" if a.gap_spt < 0 else "eine zufällige Reihenfolge"
     worst_gap = min(a.gap_spt, a.gap_random)
     st.warning(f"⚠️ Auf diesem Werkstatt-Vehikel schneidet Johnson hier sogar SCHLECHTER ab als {worse_than}: deren Cmax liegt {abs(worst_gap):.1f} % unter dem von Johnson. Kein Fehler - Johnsons Beweis setzt keine sequenzabhängigen Rüstzeiten voraus, für diese Instanz zufällig ungünstig; genau die Grenze aus 🚧 unten.")
 else:
     tail = " (auch mit Rüstzeiten - bei dieser Instanz trifft Johnson trotzdem das Optimum, das ist nicht garantiert)" if vehicle == "logistik" and a.optimal is not None else ""
-    proof = "bei dieser Zielfunktion beweisbar die beste überhaupt" if vehicle == "neutral" else "auf diesem Vehikel nicht mehr bewiesen optimal, aber hier weiterhin besser als beide Vergleichsregeln"
+    ahead = "hier weiterhin besser als beide Vergleichsregeln" if round(a.gap_spt, 1) > 0 and round(a.gap_random, 1) > 0 else "hier von keiner der beiden Vergleichsregeln unterboten"
+    proof = "bei dieser Zielfunktion beweisbar die beste überhaupt" if vehicle == "neutral" else f"auf diesem Vehikel nicht mehr bewiesen optimal, aber {ahead}"
     st.success(f"✅ Naives SPT ist {a.gap_spt:.1f} % länger als Johnson, eine zufällige Reihenfolge {a.gap_random:.1f} % (jeweils Cmax, bezogen auf Johnson) - {proof}{tail}.")
 
 st.markdown("---")
@@ -205,7 +206,7 @@ if st.button("Sweep über 5 feste Instanzen berechnen (dauert wenige Sekunden)",
 if sweep_param in st.session_state.get("sweep_done", set()):
     rows_sweep = _sweep(sweep_param, Settings())
     st.plotly_chart(build_sweep(rows_sweep, SWEEP_LABELS[sweep_param]), width="stretch", key="sweep_chart")
-    st.caption("Mittel über 5 feste Instanzen (Seeds 100000–100004) mit je drei Zufalls-Ketten für die Vergleichsreihenfolge.")
+    st.caption("Mittel über 5 feste Instanzen (Zufalls-Seeds 100000–100004) mit je drei Zufalls-Ketten für die Vergleichsreihenfolge.")
 
 st.markdown("---")
 
@@ -238,7 +239,7 @@ if st.button("Rüstzeit von 0 bis 60 Minuten durchfahren (dauert wenige Sekunden
 if st.session_state.get("setup_on"):
     rows_s = _setup_gap_sweep(min(int(n_jobs), C.BRUTE_FORCE_MAX_N), int(n_families))
     st.plotly_chart(build_setup_gap(rows_s), width="stretch", key="setup_chart")
-    st.caption("Johnson sortiert weiterhin ohne Rüstzeiten und ignoriert den Familienwechsel; verglichen mit der echten Optimallösung MIT Rüstzeiten (Vollaufzählung, deshalb kleine Instanz). Bei Rüstzeit 0 fallen beide exakt zusammen.")
+    st.caption("Johnson sortiert weiterhin ohne Rüstzeiten und ignoriert den Familienwechsel; verglichen mit der besten Reihenfolge MIT Rüstzeiten, auf beiden Maschinen gleich (Vollaufzählung, deshalb kleine Instanz). Bei Rüstzeit 0 fallen beide exakt zusammen.")
 
 st.markdown("---")
 
@@ -249,7 +250,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Rüstzeiten sind nicht sequenzabhängig** | Sobald ein Familienwechsel zusätzlich Zeit kostet (Vehikel „Werkstatt/Logistik“), ist Johnson nicht mehr beweisbar optimal - der Abstand zum echten Optimum wächst mit der Rüstzeit (siehe Experiment oben). Johnsons eigener Beweis (1954) deckt nur auftragseigene, feste Rüstzeiten ab. | Kein direkter Nachfolger in dieser Linie |
+| **Rüstzeiten sind nicht sequenzabhängig** | Sobald ein Familienwechsel zusätzlich Zeit kostet (Vehikel „Werkstatt/Logistik“), ist Johnson nicht mehr beweisbar optimal - im Mittel wächst der Abstand zur besten Reihenfolge mit der Rüstzeit (siehe Experiment oben). Addieren lassen sich nur feste, auftragseigene Rüstzeiten, die erst mit anwesendem Auftrag beginnen. | Kein direkter Nachfolger in dieser Linie |
 | **Es gibt nur zwei Maschinen** | Mit mehr als zwei Maschinen in Reihe gibt es (außer in Sonderfällen) keine einfache Regel mehr - Johnsons Beweis nutzt eine Struktur, die bei drei oder mehr Stufen nicht mehr gilt. | **LPT (parallele statt serielle Maschinen), Job Shop** (Folgestücke) |
 | **Jeder Auftrag hat dieselbe Reihenfolge der Maschinen** | Ein Job Shop erlaubt jedem Auftrag eine eigene Maschinenreihenfolge - eine ganz andere, meist NP-schwere Struktur. | **Job Shop** (Folgestück) |
 """
@@ -273,8 +274,9 @@ absteigend nach $p_{2j}$, minimiert $C_{\max}$.
 
 **Warum das optimal ist.** Für jede Reihenfolge $\pi$ lässt sich zeigen: $C_{\max}$ hängt nur von den Summen
 entlang eines "kritischen Pfads" durch die Operationen ab. Ein Vertauschungsargument über benachbarte Aufträge
-$i, j$ zeigt: die Reihenfolge $(i, j)$ ist mindestens so gut wie $(j, i)$ genau dann, wenn
-$\min(p_{1i}, p_{2j}) \le \min(p_{1j}, p_{2i})$ - das ist exakt die Bedingung, die Johnsons Sortierregel erfüllt.
+$i, j$ zeigt: stehen nur diese beiden an, ist die Reihenfolge $(i, j)$ genau dann mindestens so gut wie $(j, i)$, wenn
+$\min(p_{1i}, p_{2j}) \le \min(p_{1j}, p_{2i})$; in einer längeren Folge genügt diese Bedingung, damit der Tausch zur Reihenfolge $(j, i)$ nichts verbessert.
+Johnsons Reihenfolge erfüllt sie für jedes Paar.
 
 **Kennzahl.** Abstand zu Johnson $= 100 \cdot (C_{\max} - C_{\max}^{\text{Johnson}}) / C_{\max}^{\text{Johnson}}$.
 Für $n \le 9$ zusätzlich die Vollaufzählung aller $n!$ Reihenfolgen als unabhängige Gegenprobe.
