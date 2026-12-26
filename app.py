@@ -62,6 +62,17 @@ $p_{2j}$ - kein Suchverfahren, sondern **beweisbar optimal**. Dieselbe Regel set
 praktisch beim Kran-Doppelspiel ein; hier ihr theoretisches Zuhause mit Beweis.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/zwei-stationen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Jeder Auftrag muss zuerst an eine Station und danach an eine zweite, wie Wäsche erst in die Maschine und dann auf den Ständer. Jede Station schafft nur einen Auftrag zur Zeit. In welcher Reihenfolge ist alles am frühesten fertig? Die **Johnson-Regel** sagt: Aufträge, die an der ersten Station höchstens so lange brauchen wie an der zweiten, kommen zuerst, die mit der kürzesten Zeit an der ersten Station vorn. Die übrigen folgen, und wer an der zweiten Station am schnellsten ist, kommt ganz am Ende. Solange zwischen zwei Aufträgen nichts umgestellt werden muss, gibt es dann keine schnellere Reihenfolge. Hängt aber eine Umstellzeit davon ab, was vorher dran war, gilt das nicht mehr. Die Aufträge sind zufällig erzeugt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/zwei-stationen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption(
     "Sechstes Stück der Konzepte-Linie „Klassische Scheduling-Theorie“ - die erste Erweiterung von einer auf "
     "zwei Maschinen. Zwei Vehikel: **Neutral** (Aufträge mit zwei unabhängigen Bearbeitungszeiten) und "
@@ -263,6 +274,24 @@ st.caption(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/zwei-stationen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Aufträge mit je einer Dauer auf Maschine 1 und auf Maschine 2. Gesucht ist die Reihenfolge mit der kleinsten Gesamtdurchlaufzeit $C_{\max}$.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$, $j$ | Zahl der Aufträge, ein Auftrag |
+| $p_{1j}$, $p_{2j}$ | Dauer des Auftrags $j$ auf Maschine 1 und auf Maschine 2 |
+| $C_{1j}$, $C_{2j}$ | Zeitpunkt, zu dem der $j$-te Auftrag der Reihenfolge auf Maschine 1 und auf Maschine 2 fertig ist |
+| $C_{\max}$ | Fertigstellung des letzten Auftrags auf Maschine 2 |
+| $\pi$ | eine Reihenfolge der Aufträge |
+| $i$, $j$ | zwei benachbarte Aufträge im Vertauschungsargument |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/zwei-stationen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Problem** ($F2||C_{\max}$): $n$ Aufträge, jeder mit zwei Operationen $p_{1j}$ (Maschine 1) und $p_{2j}$
